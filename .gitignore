@@ -1,0 +1,13 @@
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+.env
+.gradle/
+build/
+.intellijPlatform/
+.idea/
+*.iml
+out/
+.kotlin/
