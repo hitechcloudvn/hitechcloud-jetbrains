@@ -1,0 +1,82 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build, verify and publish GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check tag matches VERSION
+        run: |
+          version=$(cat VERSION)
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match VERSION ${version}" && exit 1
+          fi
+
+      - name: Free disk space for IDE downloads
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Test, build and verify
+        run: ./gradlew check buildPlugin verifyPlugin --console=plain
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd build/distributions
+          sha256sum *.zip > SHA256SUMS.txt
+          cd ../..
+          awk -v ver="${GITHUB_REF_NAME#v}" '
+            $0 ~ "^## \\[" ver "\\]" {found=1; next}
+            found && /^## \[/ {exit}
+            found {print}
+          ' CHANGELOG.md > release-notes.md
+          {
+            echo
+            echo "Install: download \`hitechcloud-jetbrains-${GITHUB_REF_NAME#v}.zip\`, then in the IDE open"
+            echo "Settings | Plugins | ⚙ | Install Plugin from Disk… and choose the ZIP (do not unzip it)."
+          } >> release-notes.md
+          gh release create "${GITHUB_REF_NAME}" build/distributions/*.zip build/distributions/SHA256SUMS.txt \
+            --title "${GITHUB_REF_NAME}" --notes-file release-notes.md --verify-tag
+
+  marketplace:
+    name: Publish to JetBrains Marketplace (only when a token is configured)
+    needs: release
+    runs-on: ubuntu-latest
+    env:
+      JETBRAINS_MARKETPLACE_TOKEN: ${{ secrets.JETBRAINS_MARKETPLACE_TOKEN }}
+    steps:
+      - name: Skip without token
+        if: env.JETBRAINS_MARKETPLACE_TOKEN == ''
+        run: echo "JETBRAINS_MARKETPLACE_TOKEN is not set; skipping Marketplace publishing."
+
+      - uses: actions/checkout@v4
+        if: env.JETBRAINS_MARKETPLACE_TOKEN != ''
+
+      - uses: actions/setup-java@v4
+        if: env.JETBRAINS_MARKETPLACE_TOKEN != ''
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+        if: env.JETBRAINS_MARKETPLACE_TOKEN != ''
+
+      - name: Publish
+        if: env.JETBRAINS_MARKETPLACE_TOKEN != ''
+        run: ./gradlew publishPlugin --console=plain

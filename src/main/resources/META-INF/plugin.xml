@@ -1,0 +1,54 @@
+<idea-plugin>
+    <id>vn.hitechcloud.jetbrains</id>
+    <name>HiTechCloud</name>
+    <vendor url="https://developers.hitechcloud.vn" email="developers@hitechcloud.vn">HiTechCloud</vendor>
+    <resource-bundle>messages.HiTechCloudBundle</resource-bundle>
+
+    <description><![CDATA[
+<p>Manage your <a href="https://hitechcloud.vn">HiTechCloud</a> account from JetBrains IDEs and connect the
+HiTechCloud customer MCP server to JetBrains AI Assistant and Junie.</p>
+<ul>
+  <li><b>HiTechCloud tool window</b>: account, services, domains (nameservers), DNS zones and records,
+      invoices and support tickets. Double-click opens the item on my.hitechcloud.vn.</li>
+  <li><b>Sign in</b> with a personal token (hbuat_...) or email, password and two-factor code.
+      Credentials are stored in the IDE password safe.</li>
+  <li><b>DNS changes</b> (add or delete a record) always ask for confirmation first.</li>
+  <li><b>Call API</b>: send any User API request and open the JSON response in an editor tab.
+      Requests other than GET ask for confirmation.</li>
+  <li><b>Connect MCP</b>: add <code>https://mcp.hitechcloud.vn/mcp</code> to AI Assistant or Junie
+      (OAuth sign-in with HiTechCloud ID, no secret written to files).</li>
+</ul>
+<p>Quản lý tài khoản HiTechCloud ngay trong IDE JetBrains: dịch vụ, tên miền, DNS, hoá đơn, ticket,
+gọi User API và kết nối MCP khách hàng HiTechCloud với AI Assistant / Junie. Giao diện tiếng Việt và tiếng Anh.</p>
+<p><a href="https://developers.hitechcloud.vn">Documentation</a> ·
+<a href="https://github.com/hitechcloudvn/hitechcloud-jetbrains">Source</a></p>
+]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="HiTechCloud" anchor="right" icon="vn.hitechcloud.jetbrains.HiTechCloudIcons.ToolWindow"
+                    factoryClass="vn.hitechcloud.jetbrains.ui.HiTechCloudToolWindowFactory"/>
+        <applicationConfigurable parentId="tools" id="vn.hitechcloud.jetbrains.settings"
+                                 instance="vn.hitechcloud.jetbrains.settings.HiTechCloudConfigurable"
+                                 key="settings.title"/>
+        <notificationGroup id="HiTechCloud" displayType="BALLOON" key="notification.group.hitechcloud"/>
+    </extensions>
+
+    <actions>
+        <group id="HiTechCloud.Tools" popup="true" icon="vn.hitechcloud.jetbrains.HiTechCloudIcons.ToolWindow">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="HiTechCloud.SignIn" class="vn.hitechcloud.jetbrains.actions.SignInAction" icon="AllIcons.Actions.Execute"/>
+            <action id="HiTechCloud.SignOut" class="vn.hitechcloud.jetbrains.actions.SignOutAction" icon="AllIcons.Actions.Exit"/>
+            <separator/>
+            <action id="HiTechCloud.CallApi" class="vn.hitechcloud.jetbrains.actions.CallApiAction" icon="AllIcons.Actions.Lightning"/>
+            <action id="HiTechCloud.ConnectMcp" class="vn.hitechcloud.jetbrains.actions.ConnectMcpAction" icon="AllIcons.Nodes.Plugin"/>
+            <action id="HiTechCloud.CopyMcpConfig" class="vn.hitechcloud.jetbrains.actions.CopyMcpConfigAction"/>
+            <separator/>
+            <action id="HiTechCloud.OpenPortal" class="vn.hitechcloud.jetbrains.actions.OpenPortalAction"/>
+            <action id="HiTechCloud.OpenAiHub" class="vn.hitechcloud.jetbrains.actions.OpenAiHubAction"/>
+            <action id="HiTechCloud.OpenMcpDocs" class="vn.hitechcloud.jetbrains.actions.OpenMcpDocsAction"/>
+            <action id="HiTechCloud.OpenDocs" class="vn.hitechcloud.jetbrains.actions.OpenDocsAction"/>
+        </group>
+    </actions>
+</idea-plugin>
