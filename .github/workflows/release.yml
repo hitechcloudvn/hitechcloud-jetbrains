@@ -12,7 +12,7 @@ jobs:
     name: Build, verify and publish GitHub Release
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Check tag matches VERSION
         run: |
@@ -24,12 +24,12 @@ jobs:
       - name: Free disk space for IDE downloads
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
 
       - name: Test, build and verify
         run: ./gradlew check buildPlugin verifyPlugin --console=plain
@@ -65,16 +65,16 @@ jobs:
         if: env.JETBRAINS_MARKETPLACE_TOKEN == ''
         run: echo "JETBRAINS_MARKETPLACE_TOKEN is not set; skipping Marketplace publishing."
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: env.JETBRAINS_MARKETPLACE_TOKEN != ''
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         if: env.JETBRAINS_MARKETPLACE_TOKEN != ''
         with:
           distribution: temurin
           java-version: "21"
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
         if: env.JETBRAINS_MARKETPLACE_TOKEN != ''
 
       - name: Publish

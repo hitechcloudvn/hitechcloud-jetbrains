@@ -21,6 +21,8 @@ kotlin {
         apiVersion.set(KotlinVersion.KOTLIN_2_0)
         languageVersion.set(KotlinVersion.KOTLIN_2_0)
         freeCompilerArgs.add("-Xsuppress-version-warnings")
+        // Do not generate stubs for platform interface default methods (some are @Internal in 2024.3).
+        jvmDefault.set(org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode.NO_COMPATIBILITY)
     }
 }
 
@@ -75,5 +77,12 @@ intellijPlatform {
 tasks {
     test {
         useJUnit()
+    }
+    processResources {
+        val version = pluginVersion
+        inputs.property("version", version)
+        filesMatching("hitechcloud-plugin.properties") {
+            expand("version" to version)
+        }
     }
 }

@@ -85,13 +85,19 @@ class HiTechCloudSession {
         }
     }
 
-    private fun userAgent(): String {
-        val version = com.intellij.ide.plugins.PluginManagerCore.getPlugin(com.intellij.openapi.extensions.PluginId.getId(PLUGIN_ID))?.version ?: "dev"
-        return "hitechcloud-jetbrains/$version"
-    }
+    private fun userAgent(): String = "hitechcloud-jetbrains/$PLUGIN_VERSION"
 
     companion object {
         const val PLUGIN_ID = "vn.hitechcloud.jetbrains"
+
+        /** Plugin version, written into hitechcloud-plugin.properties at build time. */
+        val PLUGIN_VERSION: String by lazy {
+            runCatching {
+                HiTechCloudSession::class.java.getResourceAsStream("/hitechcloud-plugin.properties")?.use { stream ->
+                    java.util.Properties().apply { load(stream) }.getProperty("version")
+                }
+            }.getOrNull() ?: "dev"
+        }
 
         @JvmField
         val TOPIC: Topic<Listener> = Topic.create("HiTechCloud session", Listener::class.java)
