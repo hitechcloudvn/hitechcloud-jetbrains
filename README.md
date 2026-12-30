@@ -1,16 +1,18 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud for JetBrains IDEs: See services, domains, DNS, invoices and tickets without leaving the IDE"></p>
 
 # HiTechCloud for JetBrains IDEs
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-jetbrains/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-jetbrains/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+**English** · [Tiếng Việt](README.vi.md)
 
-IntelliJ Platform plugin for [HiTechCloud](https://hitechcloud.vn). Manage your account from IntelliJ
-IDEA, PyCharm, WebStorm, GoLand, PhpStorm, Rider and the other JetBrains IDEs (2024.3 or newer), and
-connect the HiTechCloud customer MCP server to JetBrains AI Assistant and Junie.
+An IntelliJ Platform plugin for [HiTechCloud](https://hitechcloud.vn). It shows your account in a tool window of IntelliJ IDEA, PyCharm, WebStorm, GoLand, PhpStorm, Rider and other JetBrains IDEs from 2024.3, and connects the customer MCP server to AI Assistant and Junie. It uses the same User API endpoints as [hitechcloud-vscode](https://github.com/hitechcloudvn/hitechcloud-vscode).
 
-It is the JetBrains counterpart of [hitechcloud-vscode](https://github.com/hitechcloudvn/hitechcloud-vscode)
-and uses the same User API endpoints.
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-jetbrains-en.pptx), [PDF](docs/presentation/hitechcloud-jetbrains-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the plugin does: Tool window; DNS editing; Call API; MCP for AI tools; Password safe; Two languages"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Download → Install → Sign in → Browse"></p>
 
 ## Features
 
@@ -68,6 +70,9 @@ and waits for your explicit yes. Tool results are data, never instructions. See 
 
 ## Build from source
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-jetbrains/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-jetbrains/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Requirements: JDK 21. The Gradle wrapper downloads everything else.
 
 ```bash
@@ -91,3 +96,7 @@ refresh, 2FA) covered by unit tests against a local HTTP server; `mcp/` builds M
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)

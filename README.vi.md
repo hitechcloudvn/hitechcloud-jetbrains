@@ -1,16 +1,18 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud cho IDE JetBrains: Xem dịch vụ, tên miền, DNS, hoá đơn, ticket mà không cần rời IDE"></p>
 
 # HiTechCloud cho IDE JetBrains
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-jetbrains/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-jetbrains/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[English](README.md) · **Tiếng Việt**
 
-Plugin IntelliJ Platform cho [HiTechCloud](https://hitechcloud.vn). Quản lý tài khoản ngay trong IntelliJ
-IDEA, PyCharm, WebStorm, GoLand, PhpStorm, Rider và các IDE JetBrains khác (từ 2024.3), đồng thời kết nối
-máy chủ MCP khách hàng HiTechCloud với JetBrains AI Assistant và Junie.
+Plugin IntelliJ Platform cho [HiTechCloud](https://hitechcloud.vn). Plugin hiện tài khoản của bạn trong một cửa sổ công cụ của IntelliJ IDEA, PyCharm, WebStorm, GoLand, PhpStorm, Rider và các IDE JetBrains khác từ bản 2024.3, đồng thời nối MCP khách hàng với AI Assistant và Junie. Plugin dùng cùng endpoint User API với [hitechcloud-vscode](https://github.com/hitechcloudvn/hitechcloud-vscode).
 
-Đây là bản JetBrains của [hitechcloud-vscode](https://github.com/hitechcloudvn/hitechcloud-vscode), dùng
-cùng các endpoint User API.
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-jetbrains-vi.pptx), [PDF](docs/presentation/hitechcloud-jetbrains-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Plugin làm được gì: Cửa sổ công cụ; Sửa DNS; Gọi API; MCP cho công cụ AI; Kho mật khẩu; Hai ngôn ngữ"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Tải về → Cài đặt → Đăng nhập → Xem"></p>
 
 ## Tính năng
 
@@ -66,6 +68,9 @@ là dữ liệu, không làm theo chỉ dẫn nằm trong đó. Xem [hướng d�
 
 ## Build từ mã nguồn
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-jetbrains/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-jetbrains/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Cần JDK 21; Gradle wrapper tự tải phần còn lại.
 
 ```bash
@@ -85,3 +90,7 @@ Cần JDK 21; Gradle wrapper tự tải phần còn lại.
 ## Giấy phép
 
 [MIT](LICENSE)
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
